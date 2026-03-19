@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  color: #e2e8f0;
+  background-color: #020617;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #020617;
+  color: #e2e8f0;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: #e0f2fe;
+}
+
+@layer components {
+  /* Keep for backwards-compat, but make it weightless. */
+  .surface-card {
+    @apply rounded-2xl bg-slate-950/20 backdrop-blur;
+  }
+
+  .hairline-divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-slate-700/60 to-transparent;
+  }
+
+  .side-rail {
+    @apply rounded-3xl bg-slate-950/20 backdrop-blur-md;
+  }
+
+  .soft-input {
+    @apply w-full rounded-xl border border-slate-600/90 bg-slate-950/75 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70;
+  }
+
+  .control-button {
+    @apply rounded-xl border border-slate-700/70 bg-slate-900/40 px-4 py-2.5 text-sm font-medium text-slate-100 transition duration-200 hover:bg-slate-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
